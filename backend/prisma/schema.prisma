@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum RiskScore {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+model Student {
+  id                String       @id @default(uuid())
+  name              String
+  course            String
+  cgpa              Float
+  internshipHistory String?      @db.Text
+  riskScore         RiskScore    @default(LOW)
+  predictions       Prediction[]
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model Prediction {
+  id              String       @id @default(uuid())
+  studentId       String
+  student         Student      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  threeMonthProb  Int
+  sixMonthProb    Int
+  twelveMonthProb Int
+  aiSummary       String       @db.Text
+  riskFactors     RiskFactor[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+model RiskFactor {
+  id           String     @id @default(uuid())
+  predictionId String
+  prediction   Prediction @relation(fields: [predictionId], references: [id], onDelete: Cascade)
+  factorName   String
+  impactValue  Int
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}

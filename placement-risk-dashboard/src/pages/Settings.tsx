@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, Bell, Code, Shield, Upload, Save, Check } from 'lucide-react';
+import { User, Bell, Code, Shield, Upload, Save } from 'lucide-react';
 
 const Settings = () => {
   const [activeTab, setActiveTab] = useState('Profile');
